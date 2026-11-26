@@ -9,6 +9,7 @@ import io.github.mechtasnezhevna.creeper_rearranged.entity.crimper.Crimper;
 import io.github.mechtasnezhevna.creeper_rearranged.entity.endper.Endper;
 import io.github.mechtasnezhevna.creeper_rearranged.entity.honeeper.Honeeper;
 import io.github.mechtasnezhevna.creeper_rearranged.entity.item.SoulCorruptedPrimedTnt;
+import io.github.mechtasnezhevna.creeper_rearranged.entity.lava_creeper.LavaCreeper;
 import io.github.mechtasnezhevna.creeper_rearranged.entity.item.UnderwaterPrimedTnt;
 import io.github.mechtasnezhevna.creeper_rearranged.entity.phanper.Phanper;
 import io.github.mechtasnezhevna.creeper_rearranged.entity.sculkper.Sculkper;
@@ -169,6 +170,22 @@ public final class ModEntities
             .sized(1F, 4.0F)
             .clientTrackingRange(8)
             .build("sculkper")
+    );
+
+    /**
+     * Lava Creeper (熔力怕) - a basalt deltas creeper that walks on lava like a strider, shoots
+     * blaze fireballs and spits magma cubes, and self-destructs with the vanilla creeper blast
+     * below 6 health. Same hitbox, eye height and tracking range as the creeper; the fire immunity
+     * keeps lava and open flames from ever hurting it.
+     */
+    public static final DeferredHolder<EntityType<?>, EntityType<LavaCreeper>> LAVA_CREEPER = ENTITY_TYPES.register(
+        "lava_creeper",
+        () -> EntityType.Builder.<LavaCreeper>of(LavaCreeper::new, MobCategory.MONSTER)
+            .sized(0.6F, 1.8F)
+            .eyeHeight(1.6F)
+            .fireImmune()
+            .clientTrackingRange(8)
+            .build("lava_creeper")
     );
 
     /**

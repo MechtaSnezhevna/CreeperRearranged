@@ -2,12 +2,15 @@ package io.github.mechtasnezhevna.creeper_rearranged.event;
 
 import io.github.mechtasnezhevna.creeper_rearranged.entity.cherreeper.Cherreeper;
 import io.github.mechtasnezhevna.creeper_rearranged.entity.creepot.Creepot;
+import io.github.mechtasnezhevna.creeper_rearranged.entity.lava_creeper.LavaCreeper;
 import io.github.mechtasnezhevna.creeper_rearranged.entity.phanper.Phanper;
 import io.github.mechtasnezhevna.creeper_rearranged.registry.ModEntities;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.EntityType;
@@ -20,6 +23,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.NaturalSpawner;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.event.EventHooks;
@@ -50,12 +54,33 @@ public class CreeperCustomSpawners {
     private static int cherreeperSpawnCheckTicks;
     /** How many ticks a queued creepot spawn waits for its chunk to tick before giving up. */
     private static final int CREEPOT_SPAWN_MAX_RETRIES = 600;
-
-
+    /** How often (ticks) the basalt deltas lava spawner rolls for a lava creeper near a player. */
+    private static final int LAVA_CREEPER_SPAWN_CHECK_INTERVAL = 100;
+    /** Candidate lava pools tried per lava spawner roll. */
+    private static final int LAVA_CREEPER_SPAWN_ATTEMPTS = 8;
+    /** Annulus around the player (blocks) where the lava spawner looks. */
+    private static final double LAVA_CREEPER_SPAWN_MIN_DISTANCE = 16.0;
+    private static final double LAVA_CREEPER_SPAWN_MAX_DISTANCE = 48.0;
+    /** Lava creepers near a player at which the lava spawner stops. */
+    private static final int LAVA_CREEPER_CAP_PER_PLAYER = 4;
+    private static int lavaCreeperSpawnCheckTicks;
 
     public static void onLevelTick(LevelTickEvent.Pre event)
     {
-        if (!(event.getLevel() instanceof ServerLevel level) || level.dimension() != Level.OVERWORLD) {
+        if (!(event.getLevel() instanceof ServerLevel level)) {
+            return;
+        }
+        if (level.dimension() == Level.NETHER) {
+            // The lava creeper's lava-surface spawner; see spawnLavaCreeperInLava.
+            if (--lavaCreeperSpawnCheckTicks <= 0) {
+                lavaCreeperSpawnCheckTicks = LAVA_CREEPER_SPAWN_CHECK_INTERVAL;
+                if (level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING) && level.getDifficulty() != Difficulty.PEACEFUL) {
+                    spawnLavaCreeperInLava(level);
+                }
+            }
+            return;
+        }
+        if (level.dimension() != Level.OVERWORLD) {
             return;
         }
         if (!level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING) || level.getDifficulty() == Difficulty.PEACEFUL) {
@@ -160,6 +185,78 @@ public class CreeperCustomSpawners {
             level.tryAddFreshEntityWithPassengers(cherreeper);
             return;
         }
+    }
+
+    /**
+     * The basalt deltas lava spawner: like striders, the lava creeper spawns ON lava. Natural
+     * spawning cannot place a mob in a fluid with the ON_GROUND placement, so every 5 seconds this
+     * looks for a lava pool around a random player - only inside basalt deltas - and drops one lava
+     * creeper into it, keeping the population calm with the usual per-player cap.
+     */
+    private static void spawnLavaCreeperInLava(ServerLevel level)
+    {
+        List<ServerPlayer> players = level.players();
+        if (players.isEmpty()) {
+            return;
+        }
+        ServerPlayer player = players.get(level.random.nextInt(players.size()));
+        BlockPos center = player.blockPosition();
+        int near = 0;
+        for (LavaCreeper lavaCreeper : level.getEntitiesOfClass(LavaCreeper.class, new AABB(center).inflate(48.0))) {
+            if (lavaCreeper.isAlive()) {
+                near++;
+            }
+        }
+        if (near >= LAVA_CREEPER_CAP_PER_PLAYER) {
+            return;
+        }
+        for (int attempt = 0; attempt < LAVA_CREEPER_SPAWN_ATTEMPTS; attempt++) {
+            double dx = Mth.nextDouble(level.random, -LAVA_CREEPER_SPAWN_MAX_DISTANCE, LAVA_CREEPER_SPAWN_MAX_DISTANCE);
+            double dz = Mth.nextDouble(level.random, -LAVA_CREEPER_SPAWN_MAX_DISTANCE, LAVA_CREEPER_SPAWN_MAX_DISTANCE);
+            if (dx * dx + dz * dz < LAVA_CREEPER_SPAWN_MIN_DISTANCE * LAVA_CREEPER_SPAWN_MIN_DISTANCE) {
+                continue;
+            }
+            BlockPos pos = findLavaSurfacePos(
+                    level,
+                    center.getX() + (int) Math.floor(dx),
+                    center.getZ() + (int) Math.floor(dz)
+            );
+            if (pos == null) {
+                continue;
+            }
+            double distanceSqr = player.distanceToSqr(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
+            if (distanceSqr < 16.0 * 16.0 || distanceSqr > 128.0 * 128.0) {
+                continue;
+            }
+            if (!level.getBiome(pos).is(Biomes.BASALT_DELTAS)
+                    || !level.noCollision(ModEntities.LAVA_CREEPER.get().getSpawnAABB(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5))) {
+                continue;
+            }
+            LavaCreeper lavaCreeper = new LavaCreeper(ModEntities.LAVA_CREEPER.get(), level);
+            lavaCreeper.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, level.random.nextFloat() * 360.0F, 0.0F);
+            EventHooks.finalizeMobSpawn(lavaCreeper, level, level.getCurrentDifficultyAt(pos), MobSpawnType.NATURAL, null);
+            level.tryAddFreshEntityWithPassengers(lavaCreeper);
+            return;
+        }
+    }
+
+    /**
+     * Walks down from the surface height until it finds a lava block with air above - the lava
+     * surface the mob stands in, exactly how striders ride across lava fields. Returns the lava
+     * block position, or null when no lava is found under the spot.
+     */
+    private static @Nullable BlockPos findLavaSurfacePos(ServerLevel level, int x, int z)
+    {
+        BlockPos.MutableBlockPos pos =
+            new BlockPos.MutableBlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
+        while (pos.getY() > level.getMinBuildHeight()) {
+            BlockState state = level.getBlockState(pos);
+            if (state.getFluidState().is(FluidTags.LAVA) && level.getBlockState(pos.above()).isAir()) {
+                return pos.immutable();
+            }
+            pos.move(Direction.DOWN);
+        }
+        return null;
     }
 
     /**

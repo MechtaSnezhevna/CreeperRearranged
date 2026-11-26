@@ -7,6 +7,7 @@ import io.github.mechtasnezhevna.creeper_rearranged.client.renderer.CrimperRende
 import io.github.mechtasnezhevna.creeper_rearranged.client.renderer.CreepopRenderer;
 import io.github.mechtasnezhevna.creeper_rearranged.client.renderer.EndperRenderer;
 import io.github.mechtasnezhevna.creeper_rearranged.client.renderer.HoneeperRenderer;
+import io.github.mechtasnezhevna.creeper_rearranged.client.renderer.LavaCreeperRenderer;
 import io.github.mechtasnezhevna.creeper_rearranged.client.renderer.PhanperRenderer;
 import io.github.mechtasnezhevna.creeper_rearranged.client.renderer.SculkperRenderer;
 import io.github.mechtasnezhevna.creeper_rearranged.client.renderer.WarperRenderer;
@@ -46,6 +47,7 @@ public final class ModClient
         event.registerEntityRenderer(ModEntities.WISKELPER.get(), WiskelperRenderer::new);
         event.registerEntityRenderer(ModEntities.WITHPER.get(), WithperRenderer::new);
         event.registerEntityRenderer(ModEntities.SCULKPER.get(), SculkperRenderer::new);
+        event.registerEntityRenderer(ModEntities.LAVA_CREEPER.get(), LavaCreeperRenderer::new);
     }
 
     /**

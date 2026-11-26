@@ -79,5 +79,6 @@ public class CreeperRearranged
         event.put(ModEntities.WISKELPER.get(), Creeper.createAttributes().build());
         event.put(ModEntities.WITHPER.get(), Withper.createAttributes().build());
         event.put(ModEntities.SCULKPER.get(), Sculkper.createAttributes().build());
+        event.put(ModEntities.LAVA_CREEPER.get(), Creeper.createAttributes().build());
     }
 }

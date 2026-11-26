@@ -55,5 +55,15 @@ public class CreeperSpawnPlacements {
                 Monster::checkAnyLightMonsterSpawnRules,
                 RegisterSpawnPlacementsEvent.Operation.REPLACE
         );
+        // Basalt deltas spawns: light-ignoring ground placement for the natural spawns, exactly
+        // like the other nether monsters. The lava-surface spawns come from a separate periodic
+        // spawner in CreeperCustomSpawners, because only one placement type can be registered.
+        event.register(
+                ModEntities.LAVA_CREEPER.get(),
+                SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Monster::checkAnyLightMonsterSpawnRules,
+                RegisterSpawnPlacementsEvent.Operation.REPLACE
+        );
     }
 }

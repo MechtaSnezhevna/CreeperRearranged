@@ -170,6 +170,16 @@ public final class ModItems
         )
     );
 
+    public static final DeferredHolder<Item, Item> LAVA_CREEPER_SPAWN_EGG = ITEMS.register(
+        "lava_creeper_spawn_egg",
+        () -> new DeferredSpawnEggItem(
+            ModEntities.LAVA_CREEPER::get,
+            0xFFFFFF,
+            0xFFFFFF,
+            new Item.Properties()
+        )
+    );
+
     public static final DeferredHolder<Item, Item> UNDERWATER_TNT = ITEMS.register(
         "underwater_tnt",
         () -> new BlockItem(ModBlocks.UNDERWATER_TNT.get(), new Item.Properties())

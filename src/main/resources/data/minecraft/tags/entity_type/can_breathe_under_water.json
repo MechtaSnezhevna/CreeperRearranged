@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "creeper_rearranged:creepop"
+    "creeper_rearranged:creepop",
+    "creeper_rearranged:lava_creeper"
   ]
 }

@@ -263,6 +263,26 @@ A deep-dark creeper variant that grew out of sculk - a listener rather than a hu
 - 50% chance for one random sculk block: sculk, sculk vein, sculk catalyst, sculk sensor or sculk shrieker.
 - 5% chance for a hushed bell.
 
+### Lava Creeper
+
+A basalt deltas creeper born of magma - it walks on lava like a strider and fights from a distance instead of sneaking up on you.
+
+**Spawning**
+- Spawns naturally in the basalt deltas regardless of light level, and periodically also spawns on lava.
+- Spawn with `/summon creeper_rearranged:lava_creeper ~ ~ ~` or its spawn egg.
+
+**Behavior**
+- Like a strider, it walks on lava.
+- Immune to fire and lava; snowballs, splash water bottles, rain and water cannot damage it either.
+- While its health is at least 6, it fires one fireball at its target every 5 seconds. After every three fireballs, the next shot becomes a magma cube spit: a randomly-sized (1 to 3) magma cube spawns 3 blocks straight ahead.
+- When the target is farther than 10 blocks, it sinks into the ground, teleports to a random spot within 5 blocks of the target and erupts back out. Each teleport needs a 15-second cooldown.
+- Below 6 HP it stops digging and firing fireballs, and uses a normal self-destruct attack instead.
+
+**Drops**
+- Always: 0-1 magma cream and 1-3 gunpowder.
+- 25% chance for 0-2 of one random basalt deltas block: basalt, blackstone or magma block.
+- Killed by a player or a player-tamed wolf: 5 extra experience.
+
 ## New items
 
 ### Hushed Bell

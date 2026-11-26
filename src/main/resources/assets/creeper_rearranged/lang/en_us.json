@@ -13,6 +13,7 @@
   "entity.creeper_rearranged.wiskelper": "Wiskelper",
   "entity.creeper_rearranged.withper": "Withper",
   "entity.creeper_rearranged.sculkper": "Sculkper",
+  "entity.creeper_rearranged.lava_creeper": "Lava Creeper",
   "entity.creeper_rearranged.underwater_tnt": "Primed Underwater TNT",
   "entity.creeper_rearranged.soul_corrupted_tnt": "Primed Soul Corrupted TNT",
 
@@ -39,6 +40,7 @@
   "item.creeper_rearranged.withper_spawn_egg": "Withper Spawn Egg",
   "item.creeper_rearranged.hushed_bell": "Hushed Bell",
   "item.creeper_rearranged.sculkper_spawn_egg": "Sculkper Spawn Egg",
+  "item.creeper_rearranged.lava_creeper_spawn_egg": "Lava Creeper Spawn Egg",
 
   "block.creeper_rearranged.warped_shroomlight": "Warped Shroomlight",
   "block.creeper_rearranged.underwater_tnt": "Underwater TNT",
