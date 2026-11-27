@@ -180,6 +180,16 @@ public final class ModItems
         )
     );
 
+    public static final DeferredHolder<Item, Item> SOUL_VALLEY_CREEPER_SPAWN_EGG = ITEMS.register(
+        "soul_valley_creeper_spawn_egg",
+        () -> new DeferredSpawnEggItem(
+            ModEntities.SOUL_VALLEY_CREEPER::get,
+            0xFFFFFF,
+            0xFFFFFF,
+            new Item.Properties()
+        )
+    );
+
     public static final DeferredHolder<Item, Item> UNDERWATER_TNT = ITEMS.register(
         "underwater_tnt",
         () -> new BlockItem(ModBlocks.UNDERWATER_TNT.get(), new Item.Properties())

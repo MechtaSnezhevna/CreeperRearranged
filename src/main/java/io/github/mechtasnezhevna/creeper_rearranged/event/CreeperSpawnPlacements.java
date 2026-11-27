@@ -65,5 +65,14 @@ public class CreeperSpawnPlacements {
                 Monster::checkAnyLightMonsterSpawnRules,
                 RegisterSpawnPlacementsEvent.Operation.REPLACE
         );
+        // Soul sand valley spawns: light-ignoring ground placement, exactly like the other nether
+        // monsters; the biome modifier adds it to the valley's spawn list.
+        event.register(
+                ModEntities.SOUL_VALLEY_CREEPER.get(),
+                SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Monster::checkAnyLightMonsterSpawnRules,
+                RegisterSpawnPlacementsEvent.Operation.REPLACE
+        );
     }
 }

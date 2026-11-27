@@ -283,6 +283,25 @@ A basalt deltas creeper born of magma - it walks on lava like a strider and figh
 - 25% chance for 0-2 of one random basalt deltas block: basalt, blackstone or magma block.
 - Killed by a player or a player-tamed wolf: 5 extra experience.
 
+### Soul Valley Creeper
+
+A creeper variant of the soul sand valley.
+
+**Spawning**
+- Spawns naturally in the soul sand valley regardless of light level.
+- Spawn with `/summon creeper_rearranged:soul_valley_creeper ~ ~ ~` or its spawn egg.
+
+**Behavior**
+- It behaves like a vanilla creeper.
+- Its blast cannot kill it - it just loses its soul. A soul-lost soul valley creeper can no longer be ignited, walks slower, and keeps at least 8 blocks away from anything hostile.
+- Every 10 to 100 seconds it picks a random creature more than 6 blocks away - never another creeper - as its ram target, winds up for 2 seconds and dashes at it. On contact it deals 6 / 8 / 10 damage by difficulty.
+- A rammed creature never turns hostile toward the soul valley creeper.
+
+**Drops**
+- Always: 0-3 gunpowder.
+- 75% chance each for 0-1 soul sand, soul soil and bone block.
+- Killed by a player or a player-tamed wolf: drops 3 experience.
+
 ## New items
 
 ### Hushed Bell

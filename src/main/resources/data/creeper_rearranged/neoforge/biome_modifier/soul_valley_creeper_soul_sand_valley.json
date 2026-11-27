@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "minecraft:soul_sand_valley",
+  "spawners": {
+    "type": "creeper_rearranged:soul_valley_creeper",
+    "weight": 8,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

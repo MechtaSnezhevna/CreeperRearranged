@@ -14,6 +14,7 @@
   "entity.creeper_rearranged.withper": "凋苦灵",
   "entity.creeper_rearranged.sculkper": "苦匿怕",
   "entity.creeper_rearranged.lava_creeper": "熔力怕",
+  "entity.creeper_rearranged.soul_valley_creeper": "灵魂谷力怕",
   "entity.creeper_rearranged.underwater_tnt": "被激活的水下TNT",
   "entity.creeper_rearranged.soul_corrupted_tnt": "被激活的灵魂腐化TNT",
 
@@ -41,6 +42,7 @@
   "item.creeper_rearranged.hushed_bell": "敛声铃",
   "item.creeper_rearranged.sculkper_spawn_egg": "苦匿怕刷怪蛋",
   "item.creeper_rearranged.lava_creeper_spawn_egg": "熔力怕刷怪蛋",
+  "item.creeper_rearranged.soul_valley_creeper_spawn_egg": "灵魂谷力怕刷怪蛋",
 
   "block.creeper_rearranged.warped_shroomlight": "诡异菌光体",
   "block.creeper_rearranged.underwater_tnt": "水下TNT",

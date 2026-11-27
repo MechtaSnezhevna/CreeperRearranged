@@ -6,6 +6,7 @@ import io.github.mechtasnezhevna.creeper_rearranged.entity.creepot.Creepot;
 import io.github.mechtasnezhevna.creeper_rearranged.entity.endper.Endper;
 import io.github.mechtasnezhevna.creeper_rearranged.entity.phanper.Phanper;
 import io.github.mechtasnezhevna.creeper_rearranged.entity.sculkper.Sculkper;
+import io.github.mechtasnezhevna.creeper_rearranged.entity.soul_valley_creeper.SoulValleyCreeper;
 import io.github.mechtasnezhevna.creeper_rearranged.entity.withper.Withper;
 import io.github.mechtasnezhevna.creeper_rearranged.event.*;
 import io.github.mechtasnezhevna.creeper_rearranged.registry.ModBlocks;
@@ -80,5 +81,6 @@ public class CreeperRearranged
         event.put(ModEntities.WITHPER.get(), Withper.createAttributes().build());
         event.put(ModEntities.SCULKPER.get(), Sculkper.createAttributes().build());
         event.put(ModEntities.LAVA_CREEPER.get(), Creeper.createAttributes().build());
+        event.put(ModEntities.SOUL_VALLEY_CREEPER.get(), Creeper.createAttributes().build());
     }
 }

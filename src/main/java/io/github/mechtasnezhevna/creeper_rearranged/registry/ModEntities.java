@@ -13,6 +13,7 @@ import io.github.mechtasnezhevna.creeper_rearranged.entity.lava_creeper.LavaCree
 import io.github.mechtasnezhevna.creeper_rearranged.entity.item.UnderwaterPrimedTnt;
 import io.github.mechtasnezhevna.creeper_rearranged.entity.phanper.Phanper;
 import io.github.mechtasnezhevna.creeper_rearranged.entity.sculkper.Sculkper;
+import io.github.mechtasnezhevna.creeper_rearranged.entity.soul_valley_creeper.SoulValleyCreeper;
 import io.github.mechtasnezhevna.creeper_rearranged.entity.warper.Warper;
 import io.github.mechtasnezhevna.creeper_rearranged.entity.wiskelper.Wiskelper;
 import io.github.mechtasnezhevna.creeper_rearranged.entity.withper.Withper;
@@ -186,6 +187,20 @@ public final class ModEntities
             .fireImmune()
             .clientTrackingRange(8)
             .build("lava_creeper")
+    );
+
+    /**
+     * Soul Valley Creeper (灵魂谷力怕) - a creeper of the soul sand valley that survives its own
+     * blast and loses its soul. Same hitbox, eye height and tracking range as the vanilla creeper;
+     * its spawn placement and biome modifier handle the natural soul-sand-valley spawns.
+     */
+    public static final DeferredHolder<EntityType<?>, EntityType<SoulValleyCreeper>> SOUL_VALLEY_CREEPER = ENTITY_TYPES.register(
+        "soul_valley_creeper",
+        () -> EntityType.Builder.<SoulValleyCreeper>of(SoulValleyCreeper::new, MobCategory.MONSTER)
+            .sized(0.6F, 1.7F)
+            .eyeHeight(1.2F)
+            .clientTrackingRange(8)
+            .build("soul_valley_creeper")
     );
 
     /**

@@ -37,6 +37,7 @@ public final class ModCreativeTabs
                 output.accept(ModItems.WITHPER_SPAWN_EGG.get());
                 output.accept(ModItems.SCULKPER_SPAWN_EGG.get());
                 output.accept(ModItems.LAVA_CREEPER_SPAWN_EGG.get());
+                output.accept(ModItems.SOUL_VALLEY_CREEPER_SPAWN_EGG.get());
         })
             .build()
     );

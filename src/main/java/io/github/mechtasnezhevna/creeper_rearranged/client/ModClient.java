@@ -10,6 +10,7 @@ import io.github.mechtasnezhevna.creeper_rearranged.client.renderer.HoneeperRend
 import io.github.mechtasnezhevna.creeper_rearranged.client.renderer.LavaCreeperRenderer;
 import io.github.mechtasnezhevna.creeper_rearranged.client.renderer.PhanperRenderer;
 import io.github.mechtasnezhevna.creeper_rearranged.client.renderer.SculkperRenderer;
+import io.github.mechtasnezhevna.creeper_rearranged.client.renderer.SoulValleyCreeperRenderer;
 import io.github.mechtasnezhevna.creeper_rearranged.client.renderer.WarperRenderer;
 import io.github.mechtasnezhevna.creeper_rearranged.client.renderer.WiskelperRenderer;
 import io.github.mechtasnezhevna.creeper_rearranged.client.renderer.WithperRenderer;
@@ -48,6 +49,7 @@ public final class ModClient
         event.registerEntityRenderer(ModEntities.WITHPER.get(), WithperRenderer::new);
         event.registerEntityRenderer(ModEntities.SCULKPER.get(), SculkperRenderer::new);
         event.registerEntityRenderer(ModEntities.LAVA_CREEPER.get(), LavaCreeperRenderer::new);
+        event.registerEntityRenderer(ModEntities.SOUL_VALLEY_CREEPER.get(), SoulValleyCreeperRenderer::new);
     }
 
     /**
